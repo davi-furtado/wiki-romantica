@@ -1,0 +1,80 @@
+---
+import Geracao from '../../layouts/Geracao.astro'
+import { raiz } from '../../dados/site.js'
+---
+
+<Geracao
+  titulo="Tobias Barreto | Wiki Romântica"
+  descricao="Tobias Barreto na 3ª geração do romantismo brasileiro: vida, características, obras e importância."
+  geracao={3}
+  autor="tobias-barreto"
+>
+  <h1>Tobias Barreto</h1>
+
+  <figure class="text-center mb-4">
+    <img
+      src={`${raiz}assets/img/tobias-barreto.jpg`}
+      class="img-fluid rounded-4 shadow-sm autor-foto"
+      alt="Retrato de Tobias Barreto"
+      loading="lazy"
+    />
+  </figure>
+
+  <p>
+    <strong>Tobias Barreto de Meneses</strong> (1839–1889) foi um importante
+    pensador, poeta e filósofo brasileiro, associado à{' '}
+    <strong>terceira geração romântica</strong> e ao desenvolvimento de ideias
+    críticas e sociais.
+  </p>
+
+  <p>
+    Além de sua produção literária, destacou-se por suas reflexões filosóficas e
+    por sua atuação como jurista, contribuindo para o pensamento crítico no
+    Brasil.
+  </p>
+
+  <h2>Características</h2>
+  <ul class="ps-4">
+    <li>Pensamento crítico e filosófico</li>
+    <li>Engajamento social</li>
+    <li>Reflexões sobre cultura e sociedade</li>
+    <li>Transição para o realismo</li>
+  </ul>
+
+  <h2>Atuação</h2>
+  <p>
+    Tobias Barreto foi um dos líderes da chamada{' '}
+    <strong>Escola do Recife</strong>, movimento intelectual que buscava renovar
+    o pensamento brasileiro a partir de influências europeias.
+  </p>
+
+  <h2>Importância</h2>
+  <p>
+    Sua obra foi fundamental para a transição do romantismo para correntes mais
+    críticas e científicas, contribuindo para o surgimento de novas formas de
+    pensar a literatura e a sociedade no Brasil.
+  </p>
+
+  <h2>Curiosidade</h2>
+  <p>
+    Aprendeu alemão praticamente sozinho para estudar filósofos europeus no
+    idioma original.
+  </p>
+
+  <hr />
+
+  <h2>Fontes</h2>
+
+  <ul class="ps-4 mb-0">
+    <li>
+      <a href="https://brasilescola.uol.com.br/literatura/romantismo-no-brasil.htm">
+        Brasil Escola
+      </a>
+    </li>
+    <li>
+      <a href="https://www.todamateria.com.br/romantismo-no-brasil/">
+        Toda Matéria
+      </a>
+    </li>
+  </ul>
+</Geracao>

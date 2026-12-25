@@ -1,0 +1,153 @@
+---
+/* =========================================================
+   BASE — o que se repete em todas as páginas: <head>, menu, rodapé e scripts.
+
+   Props:
+     titulo, descricao   texto da aba e da descrição (também vão para o Open Graph)
+     caminho             endereço da página sem barra inicial ('' = início); gera o canonical e o og:url
+     secao               item ativo do menu: 'inicio' ou o número da geração
+     classeCorpo         classe extra do <body>
+     fundo               classes de fundo do cabeçalho e do rodapé
+     alternarTema        mostra o botão de tema claro/escuro (página 404)
+     indexar             false → noindex, sem canonical/Open Graph (página 404)
+   ========================================================= */
+import { geracoes, raiz } from '../dados/site.js'
+import '../styles/site.css'
+
+interface Props {
+  titulo: string
+  descricao: string
+  caminho?: string
+  secao?: 'inicio' | number
+  classeCorpo?: string
+  fundo?: string
+  alternarTema?: boolean
+  indexar?: boolean
+}
+
+const {
+  titulo,
+  descricao,
+  caminho = '',
+  secao,
+  classeCorpo,
+  fundo = 'bg-dark bg-opacity-75',
+  alternarTema = false,
+  indexar = true
+} = Astro.props
+
+const SITE = 'https://davi-furtado.github.io/wiki-romantica/'
+const url = SITE + caminho
+const menu = [
+  { id: 'inicio', texto: 'Início', href: raiz },
+  ...geracoes.map(({ numero }) => ({
+    id: numero,
+    texto: `${numero}ª Geração`,
+    href: `${raiz}geracao${numero}/`
+  }))
+]
+---
+
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {!indexar && <meta name="robots" content="noindex" />}
+    {indexar && (
+      <>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content="Wiki Romântica" />
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={descricao} />
+        <meta property="og:url" content={url} />
+      </>
+    )}
+
+    <link rel="icon" href={`${raiz}favicon.ico`} />
+    <link
+      rel="stylesheet"
+      href={`${raiz}assets/vendor/bootstrap/bootstrap.min.css`}
+    />
+  </head>
+
+  <body class:list={[classeCorpo, 'd-flex flex-column min-vh-100']}>
+    <header
+      class:list={['site-header border-bottom border-secondary-subtle', fundo]}
+    >
+      <nav class="navbar navbar-expand-lg py-3">
+        <div class="container">
+          <span class="navbar-brand mb-0 h1">Wiki Romântica</span>
+          {alternarTema && (
+            <button
+              id="theme-toggle"
+              class="btn btn-outline-secondary ms-2"
+              type="button"
+              aria-label="Mudar para modo claro"
+              title="Mudar para modo claro"
+            />
+          )}
+          <button
+            class="navbar-toggler ms-auto"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Alternar navegação"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <div class="nav nav-pills ms-auto flex-column flex-lg-row justify-content-end gap-1 pt-3 pt-lg-0">
+              {menu.map(({ id, texto, href }) => (
+                <a
+                  href={href}
+                  class:list={['nav-link', { active: id === secao }]}
+                  aria-current={id === secao ? 'page' : undefined}
+                >
+                  {texto}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer
+      class:list={[
+        'site-footer mt-auto border-top border-secondary-subtle py-4',
+        fundo
+      ]}
+    >
+      <div class="container">
+        <h4 class="h6 text-uppercase text-body-tertiary">Autores</h4>
+        <ul class="list-unstyled mb-0">
+          <li>
+            Davi Reis Furtado [
+            <a href="https://github.com/davi-furtado" target="_blank">
+              GitHub
+            </a>
+            ]
+          </li>
+          <li>Nicolas Mangefeste Caldas</li>
+          <li>Arthur Figueiredo Mozella</li>
+        </ul>
+      </div>
+    </footer>
+
+    {alternarTema && <script is:inline src={`${raiz}assets/js/404.js`} />}
+    <script
+      is:inline
+      src={`${raiz}assets/vendor/bootstrap/bootstrap.bundle.min.js`}
+    ></script>
+  </body>
+</html>

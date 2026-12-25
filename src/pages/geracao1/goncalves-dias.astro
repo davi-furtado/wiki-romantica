@@ -1,0 +1,75 @@
+---
+import Geracao from '../../layouts/Geracao.astro'
+import { raiz } from '../../dados/site.js'
+---
+
+<Geracao
+  titulo="Gonçalves Dias | Wiki Romântica"
+  descricao="Gonçalves Dias na 1ª geração do romantismo brasileiro: vida, características, obras e importância."
+  geracao={1}
+  autor="goncalves-dias"
+>
+  <h1>Gonçalves Dias</h1>
+
+  <figure class="text-center mb-4">
+    <img
+      src={`${raiz}assets/img/goncalves-dias.jpg`}
+      class="img-fluid rounded-4 shadow-sm autor-foto"
+      alt="Retrato de Gonçalves Dias"
+      loading="lazy"
+    />
+  </figure>
+
+  <p>
+    <strong>Antônio Gonçalves Dias</strong> (1823–1864) foi um dos principais
+    poetas da primeira geração do romantismo brasileiro, sendo amplamente
+    reconhecido por sua contribuição ao nacionalismo literário.
+  </p>
+
+  <p>
+    Sua obra possui forte valorização da natureza brasileira e do indígena,
+    retratado como um herói idealizado e símbolo da identidade nacional.
+  </p>
+
+  <h2>Características</h2>
+  <ul class="ps-4">
+    <li>Nacionalismo</li>
+    <li>Indianismo</li>
+    <li>Exaltação da natureza</li>
+    <li>Linguagem lírica e emotiva</li>
+  </ul>
+
+  <h2>Obra mais conhecida</h2>
+  <p>
+    Sua obra mais famosa é o poema <em>“Canção do Exílio”</em>, que expressa a
+    saudade da pátria e se tornou um dos textos mais conhecidos da literatura
+    brasileira.
+  </p>
+
+  <h2>Importância</h2>
+  <p>
+    Gonçalves Dias ajudou a consolidar uma identidade literária brasileira,
+    afastando-se dos modelos europeus e valorizando elementos locais.
+  </p>
+
+  <h2>Curiosidade</h2>
+  <p>
+    Morreu em um naufrágio. O navio em que viajava, chamado Ville de Boulogne,
+    afundou próximo ao litoral do Maranhão em 1864.
+  </p>
+
+  <hr />
+
+  <h2>Fontes</h2>
+
+  <ul class="ps-4 mb-0">
+    <li>
+      <a href="https://brasilescola.uol.com.br/literatura/goncalves-dias.htm">
+        Brasil Escola
+      </a>
+    </li>
+    <li>
+      <a href="https://www.todamateria.com.br/goncalves-dias/">Toda Matéria</a>
+    </li>
+  </ul>
+</Geracao>

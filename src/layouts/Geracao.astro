@@ -1,0 +1,63 @@
+---
+/* GERACAO — páginas de uma geração: menu lateral com os autores e o conteúdo.
+   Sem `autor`, é a página "Sobre a geração"; com ele, a do autor (o `pagina` em dados/site.js). */
+import { geracoes, raiz } from '../dados/site.js'
+import Base from './Base.astro'
+
+interface Props {
+  titulo: string
+  descricao: string
+  geracao: number
+  autor?: string
+}
+
+const { titulo, descricao, geracao, autor = '' } = Astro.props
+const pasta = `geracao${geracao}/`
+const autores = geracoes.find(({ numero }) => numero === geracao)?.autores ?? []
+---
+
+<Base
+  titulo={titulo}
+  descricao={descricao}
+  caminho={pasta + autor}
+  secao={geracao}
+>
+  <div class="container my-4 my-lg-5">
+    <div class="row g-4">
+      <aside class="col-12 col-lg-4 col-xl-3">
+        <div class="sidebar card border-secondary-subtle bg-dark bg-opacity-75 h-100">
+          <div class="card-body">
+            <a
+              href={raiz + pasta}
+              class:list={[
+                'list-group-item list-group-item-action',
+                { active: !autor }
+              ]}
+            >
+              Sobre a {geracao}ª geração
+            </a>
+            <h3>Autores</h3>
+            <ul class="list-group list-group-flush ps-0">
+              {autores.map(({ nome, pagina }) => (
+                <li class="list-group-item px-0">
+                  <a
+                    href={raiz + pasta + pagina}
+                    class={pagina === autor ? 'active' : undefined}
+                  >
+                    {nome}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <main class="col-12 col-lg-8 col-xl-9">
+        <section class="conteudo p-4 p-lg-5 rounded-4 shadow-sm border border-secondary-subtle bg-dark bg-opacity-75">
+          <slot />
+        </section>
+      </main>
+    </div>
+  </div>
+</Base>
