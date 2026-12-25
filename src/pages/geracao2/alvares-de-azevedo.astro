@@ -1,0 +1,80 @@
+---
+import Geracao from '../../layouts/Geracao.astro'
+import { raiz } from '../../dados/site.js'
+---
+
+<Geracao
+  titulo="Álvares de Azevedo | Wiki Romântica"
+  descricao="Álvares de Azevedo na 2ª geração do romantismo brasileiro: vida, características, obras e importância."
+  geracao={2}
+  autor="alvares-de-azevedo"
+>
+  <h1>Álvares de Azevedo</h1>
+
+  <figure class="text-center mb-4">
+    <img
+      src={`${raiz}assets/img/alvares-de-azevedo.jpg`}
+      class="img-fluid rounded-4 shadow-sm autor-foto"
+      alt="Retrato de Álvares de Azevedo"
+      loading="lazy"
+    />
+  </figure>
+
+  <p>
+    <strong>Manuel Antônio Álvares de Azevedo</strong> (1831–1852) foi um dos
+    principais representantes da <strong>segunda geração romântica</strong> no
+    Brasil, sendo considerado o maior nome do ultrarromantismo brasileiro.
+  </p>
+
+  <p>
+    Sua obra é marcada por forte influência do romantismo europeu, especialmente
+    de Lord Byron, e apresenta um profundo mergulho na subjetividade, explorando
+    temas como a dúvida, a morte e o amor idealizado.
+  </p>
+
+  <h2>Características</h2>
+  <ul class="ps-4">
+    <li>Subjetivismo intenso</li>
+    <li>Pessimismo e melancolia</li>
+    <li>Idealização amorosa</li>
+    <li>Fuga da realidade</li>
+    <li>Dualidade (vida x morte)</li>
+  </ul>
+
+  <h2>Principal obra</h2>
+  <p>
+    Sua obra mais famosa é <em>“Lira dos Vinte Anos”</em>, uma coletânea de
+    poemas que revela tanto o idealismo amoroso quanto o humor irônico e sombrio
+    característico do autor.
+  </p>
+
+  <h2>Importância</h2>
+  <p>
+    Álvares de Azevedo destacou-se por aprofundar o lado psicológico e emocional
+    da poesia romântica brasileira, tornando-se um símbolo da juventude, do
+    conflito interior e da visão trágica da existência.
+  </p>
+
+  <h2>Curiosidade</h2>
+  <p>
+    Morreu muito jovem, aos 20 anos. Grande parte de sua fama surgiu após sua
+    morte, quando seus amigos publicaram suas obras.
+  </p>
+
+  <hr />
+
+  <h2>Fontes</h2>
+
+  <ul class="ps-4 mb-0">
+    <li>
+      <a href="https://brasilescola.uol.com.br/biografia/alvares-azevedo.htm">
+        Brasil Escola
+      </a>
+    </li>
+    <li>
+      <a href="https://www.todamateria.com.br/alvares-de-azevedo/">
+        Toda Matéria
+      </a>
+    </li>
+  </ul>
+</Geracao>

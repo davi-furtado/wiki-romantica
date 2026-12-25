@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro'
+import { raiz } from '../dados/site.js'
+---
+
+<Base
+  titulo="Erro 404 | Wiki Romântica"
+  descricao="A página que você tentou acessar não foi encontrada."
+  classeCorpo="not-found-page"
+  fundo="bg-body-tertiary"
+  alternarTema
+  indexar={false}
+>
+  <main class="container my-4 my-lg-5 p-4 p-lg-5 rounded-4 shadow-sm border border-secondary-subtle bg-body">
+    <h1>Erro 404</h1>
+
+    <p>
+      O conteúdo desta página é como o que os poetas românticos carregavam no
+      peito, é vazio.
+    </p>
+
+    <p>A página que você tentou acessar não foi encontrada.</p>
+
+    <p>Talvez ela tenha sido movida ou não exista.</p>
+
+    <p>
+      <a href={raiz}>← Voltar para a página inicial</a>
+    </p>
+  </main>
+</Base>
