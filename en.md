@@ -77,19 +77,60 @@ Open http://localhost. The server uses port 80; if it is busy or blocked, run `n
 
 ### Structure
 
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "public/assets/*"`); the comments were added by hand:
+
 ```text
 wiki-romantica/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml            # checks the code on every push and pull request
+│       └── deploy-pages.yml  # publishes to GitHub Pages
+├── docs/
+│   └── capa.webp
+├── ferramentas/
+│   └── copy-assets.mjs       # copies the dependencies to public/assets/vendor/
+├── integracoes/
+│   └── roteador-404.mjs      # local server with clean URLs and 404
+├── public/                   # copied as is to the site
+│   ├── assets/               # images and JavaScript
+│   └── favicon.ico
 ├── src/
-│   ├── dados/site.js           # generations and authors (menu and sidebar)
-│   ├── layouts/Base.astro      # <head>, menu, footer and scripts of every page
-│   ├── layouts/Geracao.astro   # sidebar and content of each generation's pages
-│   ├── pages/                  # one page per file (the name becomes the address)
-│   └── styles/site.css
-├── public/                     # copied as is: favicon, images and JavaScript
-├── ferramentas/                # copies Bootstrap to public/assets/vendor/
-├── integracoes/                # local server with clean URLs and 404
-├── Dockerfile, nginx.conf      # Docker image of the site
-└── astro.config.mjs            # site address and /wiki-romantica base
+│   ├── dados/
+│   │   └── site.js           # generations and authors (menu and sidebar)
+│   ├── layouts/
+│   │   ├── Base.astro        # <head>, menu, footer and scripts of every page
+│   │   └── Geracao.astro     # sidebar and content of the pages of each generation
+│   ├── pages/                # one page per file (the name becomes the address)
+│   │   ├── geracao1/
+│   │   │   ├── goncalves-dias.astro
+│   │   │   ├── index.astro
+│   │   │   └── jose-de-alencar.astro
+│   │   ├── geracao2/
+│   │   │   ├── alvares-de-azevedo.astro
+│   │   │   ├── casimiro-de-abreu.astro
+│   │   │   └── index.astro
+│   │   ├── geracao3/
+│   │   │   ├── castro-alves.astro
+│   │   │   ├── index.astro
+│   │   │   └── tobias-barreto.astro
+│   │   ├── 404.astro
+│   │   └── index.astro
+│   └── styles/
+│       └── site.css
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+├── astro.config.mjs          # site address and /wiki-romantica base
+├── Dockerfile                # Docker image
+├── en.md
+├── eslint.config.mjs
+├── LICENSE
+├── nginx.conf                # server of the Docker image
+├── package-lock.json
+├── package.json
+└── README.md                 # this README in Portuguese
 ```
 
 To add an author, include them in `src/dados/site.js`, create the page in `src/pages/geracaoN/` and save the photo in `public/assets/img/`.
