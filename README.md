@@ -94,7 +94,7 @@ wiki-romantica/
 
 Para incluir um autor, acrescente-o em `src/dados/site.js`, crie a página em `src/pages/geracaoN/` e salve a foto em `public/assets/img/`.
 
-O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. Em pull requests roda só o build. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
+O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. O CI (`ci.yml`) confere lint, formatação e build a cada push na `main` e em pull requests. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
 
 ## Histórico de versões
 
