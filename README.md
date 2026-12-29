@@ -77,19 +77,60 @@ Abra http://localhost. O servidor usa a porta 80; se ela estiver ocupada ou bloq
 
 ### Estrutura
 
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "public/assets/*"`); os comentários foram acrescentados à mão:
+
 ```text
 wiki-romantica/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml            # confere o código a cada push e pull request
+│       └── deploy-pages.yml  # publicação no GitHub Pages
+├── docs/
+│   └── capa.webp
+├── ferramentas/
+│   └── copy-assets.mjs       # copia as dependências para public/assets/vendor/
+├── integracoes/
+│   └── roteador-404.mjs      # servidor local com URLs limpas e 404
+├── public/                   # copiado como está para o site
+│   ├── assets/               # imagens e JavaScript
+│   └── favicon.ico
 ├── src/
-│   ├── dados/site.js           # gerações e autores (menu e barra lateral)
-│   ├── layouts/Base.astro      # <head>, menu, rodapé e scripts de todas as páginas
-│   ├── layouts/Geracao.astro   # barra lateral e conteúdo das páginas de cada geração
-│   ├── pages/                  # uma página por arquivo (o nome vira o endereço)
-│   └── styles/site.css
-├── public/                     # copiado como está: favicon, imagens e JavaScript
-├── ferramentas/                # cópia do Bootstrap para public/assets/vendor/
-├── integracoes/                # servidor local com URLs limpas e 404
-├── Dockerfile, nginx.conf      # imagem Docker do site
-└── astro.config.mjs            # endereço do site e base /wiki-romantica
+│   ├── dados/
+│   │   └── site.js           # gerações e autores (menu e barra lateral)
+│   ├── layouts/
+│   │   ├── Base.astro        # <head>, menu, rodapé e scripts de todas as páginas
+│   │   └── Geracao.astro     # barra lateral e conteúdo das páginas de cada geração
+│   ├── pages/                # uma página por arquivo (o nome vira o endereço)
+│   │   ├── geracao1/
+│   │   │   ├── goncalves-dias.astro
+│   │   │   ├── index.astro
+│   │   │   └── jose-de-alencar.astro
+│   │   ├── geracao2/
+│   │   │   ├── alvares-de-azevedo.astro
+│   │   │   ├── casimiro-de-abreu.astro
+│   │   │   └── index.astro
+│   │   ├── geracao3/
+│   │   │   ├── castro-alves.astro
+│   │   │   ├── index.astro
+│   │   │   └── tobias-barreto.astro
+│   │   ├── 404.astro
+│   │   └── index.astro
+│   └── styles/
+│       └── site.css
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+├── astro.config.mjs          # endereço do site e base /wiki-romantica
+├── Dockerfile                # imagem Docker
+├── en.md                     # este README em inglês
+├── eslint.config.mjs
+├── LICENSE
+├── nginx.conf                # servidor da imagem Docker
+├── package-lock.json
+├── package.json
+└── README.md
 ```
 
 Para incluir um autor, acrescente-o em `src/dados/site.js`, crie a página em `src/pages/geracaoN/` e salve a foto em `public/assets/img/`.
