@@ -119,6 +119,7 @@ wiki-romantica/
 │       └── site.css
 ├── .dockerignore
 ├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .prettierignore
 ├── .prettierrc.json
