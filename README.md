@@ -2,29 +2,57 @@
 
 # Wiki Romântica
 
+_As três gerações do Romantismo em verso no Brasil._
+
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/bootstrap-7952B3.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+
+🇧🇷 Português | [🇺🇸 English](en.md)
+
+[Acessar o site](https://davi-furtado.github.io/wiki-romantica/)
 
 </div>
 
+## Sobre
+
 Pequena wiki sobre as 3 gerações do romantismo em verso no Brasil feita com Astro, HTML, CSS e Bootstrap como trabalho para as disciplinas de _Técnicas de Desenvolvimento de Software I_ e _Língua Portuguesa e Literatura II_.
 
-Acesse o site [aqui](https://davi-furtado.github.io/wiki-romantica)
+![Página da Wiki Romântica sobre Castro Alves, com o menu das gerações](docs/capa.webp)
 
-## Desenvolvimento
+## Funcionalidades
 
-Precisa do [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 26).
+- Uma página para cada geração do Romantismo, com os autores na barra lateral.
+- Página própria para cada autor, com foto e texto.
+- Endereços sem `.html` e página 404 própria.
+
+## Instalação
+
+### Requisitos
+
+- [Node.js](https://nodejs.org) 22.23 ou mais novo (o deploy usa o 26)
+
+### Passo a passo
 
 ```bash
 git clone https://github.com/davi-furtado/wiki-romantica.git
 cd wiki-romantica
 npm install
+```
+
+## Como usar
+
+Para ler a wiki, [acesse o site](https://davi-furtado.github.io/wiki-romantica/). Para abrir no seu computador:
+
+```bash
 npm run dev
 ```
 
 Abra http://localhost. O servidor usa a porta 80; se ela estiver ocupada ou bloqueada, rode `npm run dev -- --port 4321`.
+
+## Desenvolvimento
 
 | Comando | O que faz |
 | --- | --- |
@@ -56,8 +84,28 @@ Para incluir um autor, acrescente-o em `src/dados/site.js`, crie a página em `s
 
 O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. Em pull requests roda só o build. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
 
+## Histórico de versões
+
+Ainda não há versões publicadas. Todas as mudanças estão no [histórico de commits](https://github.com/davi-furtado/wiki-romantica/commits/main).
+
+## Como contribuir
+
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/davi-furtado/wiki-romantica/issues). Para enviar uma mudança:
+
+1. Faça um [fork](https://github.com/davi-furtado/wiki-romantica/fork) do repositório.
+2. Crie um branch: `git checkout -b minha-mudanca`.
+3. Faça o commit: `git commit -m "Descreva a mudança"`.
+4. Envie o branch: `git push origin minha-mudanca`.
+5. Abra um pull request.
+
+Antes de enviar, rode `npm run check`.
+
 ## Autores
 
-- Davi Reis Furtado
+- [Davi Reis Furtado](https://github.com/davi-furtado)
 - Arthur Figueiredo Mozella
 - Nicolas Mangefeste Caldas
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
