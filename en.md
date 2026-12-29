@@ -42,6 +42,17 @@ cd wiki-romantica
 npm install
 ```
 
+### With Docker
+
+Instead of the steps above, with [Docker](https://docs.docker.com/get-started/get-docker/) installed, run this in the project folder:
+
+```bash
+docker build -t wiki-romantica .
+docker run --rm -p 8080:8080 wiki-romantica
+```
+
+Open `http://localhost:8080/wiki-romantica/`.
+
 ## Usage
 
 To read the wiki, [visit the site](https://davi-furtado.github.io/wiki-romantica/). To open it on your computer:
@@ -77,6 +88,7 @@ wiki-romantica/
 ├── public/                     # copied as is: favicon, images and JavaScript
 ├── ferramentas/                # copies Bootstrap to public/assets/vendor/
 ├── integracoes/                # local server with clean URLs and 404
+├── Dockerfile, nginx.conf      # Docker image of the site
 └── astro.config.mjs            # site address and /wiki-romantica base
 ```
 
