@@ -48,10 +48,10 @@ Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-
 
 ```bash
 docker build -t wiki-romantica .
-docker run --rm -p 8080:8080 wiki-romantica
+docker run --rm -p 80:8080 wiki-romantica
 ```
 
-Abra `http://localhost:8080/wiki-romantica/`.
+Abra `http://localhost/wiki-romantica/`. Se a porta 80 estiver ocupada, troque `80:8080` por `8080:8080` e abra na porta 8080.
 
 ## Como usar
 
