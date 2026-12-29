@@ -94,7 +94,7 @@ wiki-romantica/
 
 To add an author, include them in `src/dados/site.js`, create the page in `src/pages/geracaoN/` and save the photo in `public/assets/img/`.
 
-GitHub Actions handles deployment: every push to `main` runs `npm run build` and publishes the `dist/` folder. Pull requests only run the build. In **Settings > Pages**, the source must be **GitHub Actions**.
+GitHub Actions handles deployment: every push to `main` runs `npm run build` and publishes the `dist/` folder. CI (`ci.yml`) checks lint, formatting and build on every push to `main` and on pull requests. In **Settings > Pages**, the source must be **GitHub Actions**.
 
 ## Release history
 
