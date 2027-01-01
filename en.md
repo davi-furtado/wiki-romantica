@@ -4,11 +4,12 @@
 
 _The three generations of Romantic poetry in Brazil._
 
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-[![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+<img src="docs/icons/astro.svg" width="48" height="48" alt="Astro" title="Astro" />
+<img src="docs/icons/html5.svg" width="48" height="48" alt="HTML5" title="HTML5" />
+<img src="docs/icons/css3.svg" width="48" height="48" alt="CSS" title="CSS" />
+<img src="docs/icons/bootstrap.svg" width="48" height="48" alt="Bootstrap" title="Bootstrap" />
+
+[![License MIT](docs/icons/license-mit.svg)](LICENSE)
 
 [🇧🇷 Português](README.md) | 🇺🇸 English
 
@@ -77,7 +78,7 @@ Open http://localhost. The server uses port 80; if it is busy or blocked, run `n
 
 ### Structure
 
-Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "public/assets/*"`); the comments were added by hand:
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "public/assets/*" "docs/icons/*"`); the comments were added by hand:
 
 ```text
 wiki-romantica/
@@ -86,6 +87,7 @@ wiki-romantica/
 │       ├── ci.yml            # checks the code on every push and pull request
 │       └── deploy-pages.yml  # publishes to GitHub Pages
 ├── docs/
+│   ├── icons/                # images of this README and their links
 │   └── capa.webp
 ├── ferramentas/
 │   └── copy-assets.mjs       # copies the dependencies to public/assets/vendor/
