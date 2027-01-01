@@ -4,11 +4,10 @@
 
 _The three generations of Romantic poetry in Brazil._
 
-<img src="docs/icons/astro.svg" width="48" height="48" alt="Astro" title="Astro" />
-<img src="docs/icons/html5.svg" width="48" height="48" alt="HTML5" title="HTML5" />
-<img src="docs/icons/css3.svg" width="48" height="48" alt="CSS" title="CSS" />
-<img src="docs/icons/bootstrap.svg" width="48" height="48" alt="Bootstrap" title="Bootstrap" />
-
+![Astro](docs/icons/astro.svg)
+![HTML5](docs/icons/html5.svg)
+![CSS](docs/icons/css3.svg)
+![Bootstrap](docs/icons/bootstrap.svg)
 [![License MIT](docs/icons/license-mit.svg)](LICENSE)
 
 [🇧🇷 Português](README.md) | 🇺🇸 English
