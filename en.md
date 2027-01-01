@@ -135,7 +135,7 @@ wiki-romantica/
 └── README.md                 # this README in Portuguese
 ```
 
-To add an author, include them in `src/dados/site.js`, create the page in `src/pages/geracaoN/` and save the photo in `public/assets/img/`.
+To add an author, include them in `src/dados/site.js`, create the page in `src/pages/geracaoN/` and save the photo in `public/assets/img/`, as JPEG XL and as JPG. The site serves the JPEG XL, and the JPG only goes to browsers that do not support the format yet. To convert it: `cjxl photo.jpg photo.jxl --lossless_jpeg=0 -d 1.5`.
 
 GitHub Actions handles deployment: every push to `main` runs `npm run build` and publishes the `dist/` folder. CI (`ci.yml`) checks lint, formatting and build on every push to `main` and on pull requests. In **Settings > Pages**, the source must be **GitHub Actions**.
 

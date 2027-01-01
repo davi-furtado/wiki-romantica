@@ -135,7 +135,7 @@ wiki-romantica/
 └── README.md
 ```
 
-Para incluir um autor, acrescente-o em `src/dados/site.js`, crie a página em `src/pages/geracaoN/` e salve a foto em `public/assets/img/`.
+Para incluir um autor, acrescente-o em `src/dados/site.js`, crie a página em `src/pages/geracaoN/` e salve a foto em `public/assets/img/`, em JPEG XL e em JPG. O site entrega o JPEG XL, e o JPG só vai para os navegadores que ainda não abrem o formato. Para converter: `cjxl foto.jpg foto.jxl --lossless_jpeg=0 -d 1.5`.
 
 O deploy é feito pelo GitHub Actions: a cada push na `main` ele roda `npm run build` e publica a pasta `dist/`. O CI (`ci.yml`) confere lint, formatação e build a cada push na `main` e em pull requests. Em **Settings > Pages**, a origem deve ser **GitHub Actions**.
 

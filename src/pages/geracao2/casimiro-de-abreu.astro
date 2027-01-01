@@ -12,12 +12,15 @@ import { raiz } from '../../dados/site.js'
   <h1>Casimiro de Abreu</h1>
 
   <figure class="text-center mb-4">
-    <img
-      src={`${raiz}assets/img/casimiro-de-abreu.jpg`}
-      class="img-fluid rounded-4 shadow-sm autor-foto"
-      alt="Retrato de Casimiro de Abreu"
-      loading="lazy"
-    />
+    <picture>
+      <source srcset={`${raiz}assets/img/casimiro-de-abreu.jxl`} type="image/jxl" />
+      <img
+        src={`${raiz}assets/img/casimiro-de-abreu.jpg`}
+        class="img-fluid rounded-4 shadow-sm autor-foto"
+        alt="Retrato de Casimiro de Abreu"
+        loading="lazy"
+      />
+    </picture>
   </figure>
 
   <p>
