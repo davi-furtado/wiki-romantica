@@ -15,8 +15,10 @@ export default defineConfig({
     host: true
   },
 
-  /* geracao1/goncalves-dias.html em vez de geracao1/goncalves-dias/index.html: os endereços continuam
-     iguais aos de antes e o GitHub Pages entrega a versão sem .html. */
+  /*
+    geracao1/goncalves-dias.html em vez de geracao1/goncalves-dias/index.html: os endereços continuam
+    iguais aos de antes e o GitHub Pages entrega a versão sem .html.
+  */
   build: {
     format: 'preserve'
   },

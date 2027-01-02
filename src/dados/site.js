@@ -1,7 +1,9 @@
 /* Conteúdo compartilhado entre as páginas: endereços, gerações e autores de cada uma. */
 
-/* Prefixo do site ('/' no desenvolvimento, '/wiki-romantica/' no build). Os links internos partem dele
-   porque há páginas em subpastas e a 404 é entregue em qualquer endereço. */
+/*
+  Prefixo do site ('/' no desenvolvimento, '/wiki-romantica/' no build). Os links internos partem dele
+  porque há páginas em subpastas e a 404 é entregue em qualquer endereço.
+*/
 export const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 
 export const geracoes = [
