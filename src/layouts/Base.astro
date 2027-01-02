@@ -1,16 +1,19 @@
 ---
-/* =========================================================
-   BASE — o que se repete em todas as páginas: <head>, menu, rodapé e scripts.
+/*
+  =========================================================
+  BASE — o que se repete em todas as páginas: <head>, menu, rodapé e scripts.
 
-   Props:
-     titulo, descricao   texto da aba e da descrição (também vão para o Open Graph)
-     caminho             endereço da página sem barra inicial ('' = início); gera o canonical e o og:url
-     secao               item ativo do menu: 'inicio' ou o número da geração
-     classeCorpo         classe extra do <body>
-     fundo               classes de fundo do cabeçalho e do rodapé
-     alternarTema        mostra o botão de tema claro/escuro (página 404)
-     indexar             false → noindex, sem canonical/Open Graph (página 404)
-   ========================================================= */
+  Props:
+    titulo, descricao   texto da aba e da descrição (também vão para o Open Graph)
+    caminho             endereço da página sem barra inicial ('' = início); gera o canonical e o og:url
+    secao               item ativo do menu: 'inicio' ou o número da geração
+    classeCorpo         classe extra do <body>
+    fundo               classes de fundo do cabeçalho e do rodapé
+    alternarTema        mostra o botão de tema claro/escuro (página 404)
+    indexar             false → noindex, sem canonical/Open Graph (página 404)
+  =========================================================
+*/
+
 import { geracoes, raiz } from '../dados/site.js'
 import '../styles/site.css'
 
